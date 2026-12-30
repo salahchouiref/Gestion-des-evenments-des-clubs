@@ -1,0 +1,33 @@
+name: clubs-events
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: clubs
+      POSTGRES_USER: clubs
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-clubs}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U clubs -d clubs"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/clubs
+      DB_USER: clubs
+      DB_PASSWORD: ${DB_PASSWORD:-clubs}
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
