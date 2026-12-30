@@ -17,6 +17,7 @@ docker compose up --build
 
 - État de l'application : http://localhost:8080/actuator/health
 - API de test : http://localhost:8080/api/test
+- Créer un événement (US01) : http://localhost:8080/evenements/nouveau
 
 | Besoin | Commande |
 | --- | --- |
@@ -29,8 +30,7 @@ Port 8080 ou 5432 déjà pris : copier `.env.example` en `.env` et changer `API_
 
 ## Architecture
 
-Backend Spring Boot 4 (Java 21), base PostgreSQL 17, migrations Flyway.
-Le projet ne contient pour l'instant qu'une route de test (`TestController`). Les autres dossiers ci-dessous sont à créer avec les premières user stories.
+Backend Spring Boot 4 (Java 21), base PostgreSQL 17, migrations Flyway, pages Thymeleaf et Tailwind CSS 4.
 
 ```
 src/main/java/ma/isga/clubs/
@@ -39,16 +39,34 @@ src/main/java/ma/isga/clubs/
 ├── repository/   accès à la base (Spring Data JPA)
 ├── entity/       tables de la base
 └── dto/          objets JSON reçus et renvoyés par l'API
+src/main/frontend/app.css   styles Tailwind et classes communes (carte, champ, bouton...)
 src/main/resources/
 ├── application.yml
+├── templates/    pages HTML Thymeleaf (layout.html : en-tête et menu communs)
+├── static/       JavaScript
 └── db/migration/ scripts SQL Flyway
 ```
 
 Une requête traverse toujours `controller → service → repository`. Une entité ne sort jamais de l'API : on renvoie un DTO.
 
+### Routes
+
+- **Pages** (`/evenements/...`) : un `@Controller` renvoie le nom d'un template, qui réutilise `layout.html`. Exemple : `EvenementPageController` et `templates/evenements/nouveau.html`.
+- **API** (`/api/...`) : un `@RestController` renvoie du JSON. Exemple : `EvenementController`.
+
 ### Modifier la base
 
-Créer les tables avec un fichier `V1__description.sql` dans `src/main/resources/db/migration`, puis `V2__...`, `V3__...` pour chaque changement. Ne jamais modifier un script déjà poussé : Flyway refuserait de démarrer chez les autres.
+Ajouter un nouveau fichier `V2__description.sql`, `V3__...` dans `src/main/resources/db/migration` pour chaque changement. Ne jamais modifier un script déjà poussé : Flyway refuserait de démarrer chez les autres.
+
+## API
+
+`POST /api/evenements` crée un événement et répond `201` :
+
+```json
+{"titre": "Hackathon", "dateDebut": "2027-03-15T18:00:00Z", "lieu": "Amphi A", "description": "24 h de code"}
+```
+
+`description` est facultative et `dateDebut` doit être dans le futur. Si un champ est invalide, la réponse est `400` avec un message par champ dans `erreurs`.
 
 ## Développer sans reconstruire l'image
 
@@ -60,6 +78,14 @@ docker compose up -d db
 ```
 
 Sous Windows (PowerShell), utiliser `.\mvnw.cmd` à la place de `./mvnw`.
+
+Maven télécharge Node et génère le CSS Tailwind tout seul. Pour voir les changements de style sans relancer Maven, laisser tourner dans un autre terminal (Node installé) :
+
+```
+npm run css:watch
+```
+
+Une classe Tailwind n'est générée que si elle est écrite en entier dans un template ou un fichier JavaScript.
 
 ## Tests
 

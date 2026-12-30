@@ -1,0 +1,30 @@
+@import "tailwindcss" source(none);
+@source "../resources/templates";
+@source "../resources/static/js";
+
+/* Classes communes à toutes les pages. Le reste s'écrit en classes Tailwind dans les templates. */
+@layer components {
+  .carte {
+    @apply rounded-2xl bg-white p-6 shadow-xl shadow-teal-950/10 ring-1 ring-slate-200 sm:p-10;
+  }
+
+  .etiquette {
+    @apply block text-sm font-semibold text-slate-800;
+  }
+
+  .champ {
+    @apply mt-2 block w-full min-w-0 rounded-lg border border-slate-400 bg-white px-3.5 py-2.5 text-base text-slate-900 transition-colors placeholder:text-slate-500 hover:border-slate-500 focus:border-teal-700 focus:outline-2 focus:outline-teal-700/40 aria-invalid:border-red-700 aria-invalid:bg-red-50 aria-invalid:focus:outline-red-700/40;
+  }
+
+  .erreur {
+    @apply mt-1.5 text-sm font-medium text-red-700 empty:hidden;
+  }
+
+  .bouton {
+    @apply inline-flex cursor-pointer items-center justify-center rounded-lg bg-teal-800 px-6 py-3 font-semibold text-white transition-colors hover:bg-teal-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-wait disabled:opacity-60;
+  }
+
+  .message {
+    @apply rounded-lg px-4 py-3 text-sm font-medium empty:hidden data-[etat=echec]:bg-red-50 data-[etat=echec]:text-red-800 data-[etat=succes]:bg-emerald-50 data-[etat=succes]:text-emerald-900;
+  }
+}

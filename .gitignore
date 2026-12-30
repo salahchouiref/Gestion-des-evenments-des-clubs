@@ -34,3 +34,7 @@ build/
 
 ### Secrets locaux ###
 .env
+
+### Node, installé par Maven ###
+/node/
+/node_modules/

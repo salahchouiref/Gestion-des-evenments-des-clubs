@@ -1,3 +1,5 @@
 *
 !pom.xml
+!package.json
+!package-lock.json
 !src
