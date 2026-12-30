@@ -16,7 +16,7 @@ docker compose up --build
 ```
 
 - État de l'application : http://localhost:8080/actuator/health
-- Événements à venir : http://localhost:8080/api/evenements (liste vide au départ)
+- API de test : http://localhost:8080/api/test
 
 | Besoin | Commande |
 | --- | --- |
@@ -30,6 +30,7 @@ Port 8080 ou 5432 déjà pris : copier `.env.example` en `.env` et changer `API_
 ## Architecture
 
 Backend Spring Boot 4 (Java 21), base PostgreSQL 17, migrations Flyway.
+Le projet ne contient pour l'instant qu'une route de test (`TestController`). Les autres dossiers ci-dessous sont à créer avec les premières user stories.
 
 ```
 src/main/java/ma/isga/clubs/
@@ -44,11 +45,10 @@ src/main/resources/
 ```
 
 Une requête traverse toujours `controller → service → repository`. Une entité ne sort jamais de l'API : on renvoie un DTO.
-`EvenementController` et ses classes servent de modèle pour les prochaines user stories.
 
 ### Modifier la base
 
-Ajouter un nouveau fichier `V2__description.sql`, `V3__...` dans `db/migration`. Ne jamais modifier un script déjà poussé : Flyway refuserait de démarrer chez les autres.
+Créer les tables avec un fichier `V1__description.sql` dans `src/main/resources/db/migration`, puis `V2__...`, `V3__...` pour chaque changement. Ne jamais modifier un script déjà poussé : Flyway refuserait de démarrer chez les autres.
 
 ## Développer sans reconstruire l'image
 
@@ -63,4 +63,4 @@ Sous Windows (PowerShell), utiliser `.\mvnw.cmd` à la place de `./mvnw`.
 
 ## Tests
 
-`./mvnw test` : les tests créent leur propre PostgreSQL temporaire, Docker doit donc être lancé.
+`./mvnw test` : certains tests créent leur propre PostgreSQL temporaire, Docker doit donc être lancé.
