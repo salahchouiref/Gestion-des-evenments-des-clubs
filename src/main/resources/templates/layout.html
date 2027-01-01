@@ -10,7 +10,9 @@
   <header class="bg-teal-950 pb-28 text-white sm:pb-32">
     <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-5 sm:px-6">
       <span class="text-lg font-bold tracking-tight">Événements des clubs</span>
-      <nav aria-label="Menu principal">
+      <nav aria-label="Menu principal" class="flex gap-5">
+        <a th:href="@{/evenements}"
+           class="rounded text-sm font-medium text-teal-100 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">Événements à venir</a>
         <a th:href="@{/evenements/nouveau}"
            class="rounded text-sm font-medium text-teal-100 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">Créer un événement</a>
       </nav>

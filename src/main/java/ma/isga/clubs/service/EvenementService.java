@@ -1,5 +1,8 @@
 package ma.isga.clubs.service;
 
+import java.time.Instant;
+import java.util.List;
+
 import ma.isga.clubs.dto.CreerEvenementRequest;
 import ma.isga.clubs.dto.EvenementResponse;
 import ma.isga.clubs.entity.Evenement;
@@ -15,6 +18,14 @@ public class EvenementService {
 
 	public EvenementService(EvenementRepository evenementRepository) {
 		this.evenementRepository = evenementRepository;
+	}
+
+	@Transactional(readOnly = true)
+	public List<EvenementResponse> aVenir() {
+		return evenementRepository.findByDateDebutAfterOrderByDateDebutAsc(Instant.now())
+			.stream()
+			.map(EvenementResponse::from)
+			.toList();
 	}
 
 	@Transactional

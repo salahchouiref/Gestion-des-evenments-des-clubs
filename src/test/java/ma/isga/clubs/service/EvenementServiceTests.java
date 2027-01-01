@@ -1,6 +1,7 @@
 package ma.isga.clubs.service;
 
 import java.time.Instant;
+import java.util.List;
 
 import ma.isga.clubs.dto.CreerEvenementRequest;
 import ma.isga.clubs.dto.EvenementResponse;
@@ -43,6 +44,15 @@ class EvenementServiceTests {
 
 		assertThat(evenementService.creer(new CreerEvenementRequest("Hackathon", DATE, "Amphi A", "  ")).description())
 			.isNull();
+	}
+
+	@Test
+	void renvoieLesEvenementsAVenirDansLOrdreDuDepot() {
+		when(evenementRepository.findByDateDebutAfterOrderByDateDebutAsc(any(Instant.class))).thenReturn(List
+			.of(new Evenement("Bientôt", DATE, "Amphi A", null), new Evenement("Plus tard", DATE.plusSeconds(60), "Amphi B", null)));
+
+		assertThat(evenementService.aVenir()).extracting(EvenementResponse::titre)
+			.containsExactly("Bientôt", "Plus tard");
 	}
 
 }

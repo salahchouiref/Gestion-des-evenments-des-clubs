@@ -1,8 +1,10 @@
 package ma.isga.clubs.controller;
 
+import ma.isga.clubs.service.EvenementService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.hamcrest.Matchers.containsString;
@@ -15,6 +17,16 @@ class EvenementPageControllerTests {
 
 	@Autowired
 	private MockMvc mockMvc;
+
+	@MockitoBean
+	private EvenementService evenementService;
+
+	@Test
+	void afficheLaListeVide() throws Exception {
+		mockMvc.perform(get("/evenements"))
+			.andExpect(status().isOk())
+			.andExpect(content().string(containsString("Aucun événement à venir")));
+	}
 
 	@Test
 	void afficheLeFormulaireDansLaMiseEnPageCommune() throws Exception {
