@@ -17,6 +17,7 @@ docker compose up --build
 
 - État de l'application : http://localhost:8080/actuator/health
 - API de test : http://localhost:8080/api/test
+- Événements à venir (US02) : http://localhost:8080/evenements (API : `GET /api/evenements`)
 - Créer un événement (US01) : http://localhost:8080/evenements/nouveau
 
 | Besoin | Commande |

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Événements à venir', 'Ce que les clubs préparent, du plus proche au plus lointain.', ~{::#contenu})}">
+<body>
+  <div id="contenu">
+    <div class="carte" th:if="${#lists.isEmpty(evenements)}">
+      <p>Aucun événement à venir pour le moment.</p>
+      <a class="bouton mt-4" th:href="@{/evenements/nouveau}">Créer un événement</a>
+    </div>
+    <ul class="carte divide-y divide-slate-200" th:unless="${#lists.isEmpty(evenements)}">
+      <li class="py-5 first:pt-0 last:pb-0 wrap-anywhere" th:each="e : ${evenements}">
+        <p class="text-sm font-semibold text-teal-800" th:text="${e.date()}">Date</p>
+        <h2 class="mt-1 text-xl font-bold" th:text="${e.titre()}">Titre</h2>
+        <p class="text-slate-600" th:text="${e.lieu()}">Lieu</p>
+        <p class="mt-2 whitespace-pre-line" th:if="${e.description() != null}" th:text="${e.description()}">Description</p>
+      </li>
+    </ul>
+  </div>
+</body>
+</html>
