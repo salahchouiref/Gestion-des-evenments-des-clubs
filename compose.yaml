@@ -17,9 +17,16 @@ services:
       timeout: 3s
       retries: 20
 
+  mail:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
+
   api:
     build: .
     environment:
+      MAIL_HOST: mail
       DB_URL: jdbc:postgresql://db:5432/clubs
       DB_USER: clubs
       DB_PASSWORD: ${DB_PASSWORD:-clubs}
@@ -28,6 +35,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      mail:
+        condition: service_started
 
 volumes:
   db-data:
