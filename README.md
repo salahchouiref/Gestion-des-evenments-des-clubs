@@ -18,6 +18,7 @@ docker compose up --build
 - État de l'application : http://localhost:8080/actuator/health
 - API de test : http://localhost:8080/api/test
 - Événements à venir (US02) : http://localhost:8080/evenements (API : `GET /api/evenements`)
+- E-mails de rappel (US06), boîte de test : http://localhost:8025
 - Créer un événement (US01) : http://localhost:8080/evenements/nouveau
 
 | Besoin | Commande |
@@ -74,7 +75,7 @@ Ajouter un nouveau fichier `V2__description.sql`, `V3__...` dans `src/main/resou
 Avec un JDK 21 ou plus récent installé, lancer seulement la base dans Docker :
 
 ```
-docker compose up -d db
+docker compose up -d db mail
 ./mvnw spring-boot:run
 ```
 
