@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Créer un événement', 'Donnez aux étudiants l’essentiel : quoi, quand et où.', ~{::#contenu})}">
+<body>
+  <div id="contenu">
+    <form id="formulaire" class="carte" novalidate>
+      <p class="text-sm text-slate-600">Les champs marqués d'un * sont obligatoires.</p>
+
+      <div class="mt-6 grid gap-6 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <label class="etiquette" for="titre">Titre *</label>
+          <input class="champ" id="titre" name="titre" type="text" maxlength="150" required
+                 placeholder="Hackathon du club informatique" aria-describedby="erreur-titre">
+          <p class="erreur" id="erreur-titre"></p>
+        </div>
+
+        <div>
+          <label class="etiquette" for="dateDebut">Date et heure *</label>
+          <input class="champ" id="dateDebut" name="dateDebut" type="datetime-local" required
+                 aria-describedby="erreur-dateDebut">
+          <p class="erreur" id="erreur-dateDebut"></p>
+        </div>
+
+        <div>
+          <label class="etiquette" for="lieu">Lieu *</label>
+          <input class="champ" id="lieu" name="lieu" type="text" maxlength="150" required
+                 placeholder="Amphi A" aria-describedby="erreur-lieu">
+          <p class="erreur" id="erreur-lieu"></p>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="etiquette" for="description">Description</label>
+          <textarea class="champ resize-y" id="description" name="description" rows="5" maxlength="2000"
+                    placeholder="Programme, public visé, matériel à apporter…" aria-describedby="erreur-description"></textarea>
+          <p class="erreur" id="erreur-description"></p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-4 sm:flex-row-reverse sm:items-center sm:justify-between">
+        <button class="bouton shrink-0" type="submit">Créer l'événement</button>
+        <p class="message min-w-0 wrap-anywhere" id="message" role="status"></p>
+      </div>
+    </form>
+    <script th:src="@{/js/creer-evenement.js}"></script>
+  </div>
+</body>
+</html>
